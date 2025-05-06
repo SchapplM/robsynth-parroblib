@@ -4,6 +4,8 @@
 % GP_list
 %   Array von GP-Kombinationen, die funktionieren. 
 %   Bspw. [1 1]; [2 1]; [3 1]]
+% base_str, plf_str
+%   Bezeichnungen für die G- und P-Methoden
 % 
 % Ausgabe:
 % GP_compr_str
@@ -16,9 +18,13 @@
 % Moritz Schappler, moritz.schappler@imes.uni-hannover.de, 2022-11
 % (C) Institut für Mechatronische Systeme, Leibniz Universität Hannover
 
-function [GP_compr_str, GP_str] = combine_alignment_names(GP_list)
+function [GP_compr_str, GP_str] = combine_alignment_names(GP_list, base_str, plf_str)
 GP_compr_str = '';
 GP_str = '';
+if nargin < 2
+  base_str = {'v', 't', 'r', 'c', 'V', 'T', 'R', 'C', 'p', 'v'};
+  plf_str = {'v', 't', 'r', 'V', 'T', 'R', 'm', 'p', 'c', 'i'};
+end
 if isempty(GP_list), return; end
 % Die Methode P7 ist redundant zu anderen Methoden für die gleiche Gestell-
 % anordnung (entspricht dann dem gleichen Fall)
@@ -41,18 +47,18 @@ for i = 1:size(GP_list,1)
   tmp = tmp + sym(sprintf('G%d', GP_list(i,1))) * sym(sprintf('P%d', GP_list(i,2)));
 end
 % Nicht-vereinfachten Ausdruck ausgeben
-GP_str = sym2str_alignment(tmp);
+GP_str = sym2str_alignment(tmp, base_str, plf_str);
 % Vereinfache den Ausdruck: Ausklammern öfter vorkommender Begriffe
 % Benutze die bekannte Tatsache der Struktur der Terme aus Produkten von G_i*P_j
 % Simplify-Befehl funktioniert hier nicht wie gewünscht. Daher spezifische Lösung.
 P=sym('P',[1 max(GP_list(:,2))]);
 tmp2 = simplify_expr(tmp, P);
 assert(simplify(tmp2 - tmp)==0, 'Koeffizienten nicht vereinfachbar');
-GP_compr_str = sym2str_alignment(tmp2);
+GP_compr_str = sym2str_alignment(tmp2, base_str, plf_str);
 end
 
 
-function str = sym2str_alignment(symexp)
+function str = sym2str_alignment(symexp, base_str, plf_str)
 % Eingabe:
 % symexp
 %   Symbolischer Ausdruck mit Gi*Pj-Termen
@@ -125,13 +131,11 @@ end
 str = strrep(str, '*', '-');
 % Übersetzung der Koppelgelenk-Varianten in Buchstaben
 % Siehe align_base_coupling und align_platform_coupling.
-base_str = ['v', 't', 'r', 'c', 'V', 'T', 'R', 'C', 'p', 'v'];
-plf_str = ['v', 't', 'r', 'V', 'T', 'R', 'm', 'p', 'c', 'i'];
 for i = length(base_str):-1:1 % umgekehrte Reihenfolge, sonst wird 10 mit 1 teilweise ersetzt
-  str = strrep(str, sprintf('G%d', i), base_str(i));
+  str = strrep(str, sprintf('G%d', i), base_str{i});
 end
 for i = length(plf_str):-1:1
-  str = strrep(str, sprintf('P%d', i), plf_str(i));
+  str = strrep(str, sprintf('P%d', i), plf_str{i});
 end
 end
 
