@@ -187,13 +187,18 @@ RP.align_platform_coupling(Coupling(2), p_platform_all);
 RP.update_EE_FG(logical(EE_dof0), logical(EE_dof0));
 
 % Aktuierung eintragen
-if isempty([Actuation{:}])
+% The template functions belong to the kinematics and not to the actuation,
+% so parroblib_update_template_functions builds the name with the dummy
+% index A0, for which the table has no row by design. Such a name gets an
+% empty actuation and no error.
+if (numel(Actuation) < NLEG || isempty([Actuation{:}])) && ...
+    ~endsWith(Name, 'A0')
   error(['Actuation of %s is not in the database. The table ' ...
     'sym_*/%s/actuation.csv is missing or has no row for this name'], ...
     Name, PName_Legs);
 end
 I_qa = false(RP.NJ,1);
-for i = 1:NLEG
+for i = 1:min(NLEG, numel(Actuation))
   if isempty(Actuation{i})
     continue
   end
