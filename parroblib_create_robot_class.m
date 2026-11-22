@@ -187,6 +187,11 @@ RP.align_platform_coupling(Coupling(2), p_platform_all);
 RP.update_EE_FG(logical(EE_dof0), logical(EE_dof0));
 
 % Aktuierung eintragen
+if isempty([Actuation{:}])
+  error(['Actuation of %s is not in the database. The table ' ...
+    'sym_*/%s/actuation.csv is missing or has no row for this name'], ...
+    Name, PName_Legs);
+end
 I_qa = false(RP.NJ,1);
 for i = 1:NLEG
   if isempty(Actuation{i})
