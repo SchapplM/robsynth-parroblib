@@ -43,7 +43,7 @@ for j = 1:size(EEFG_Ges,1)
   PNames_Kin = parroblib_filter_robots(EEFG_Ges(j,1:6));
   for ii = 1:length(PNames_Kin)
     NLEG = parroblib_load_robot(PNames_Kin{ii}, 0);
-    ii_act = contains(ActTab.Name, PNames_Kin{ii});
+    ii_act = startsWith(ActTab.Name, [PNames_Kin{ii}, 'A']);
     % Prüfe, ob die Einträge Duplikate enthalten
     if sum(ii_act) == 1, continue; end
     for k = fliplr(find(ii_act)') % bei letzten Einträgen anfangen

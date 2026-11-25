@@ -104,7 +104,7 @@ elseif ~isempty(i)
     for j = 1:length(PNames_Akt)
       if length(PName) > length(PNames_Akt{j})
         continue; % Namen können nicht passen
-      elseif strcmp( PName, PNames_Akt{j}(1:length(PName)) )
+      elseif startsWith(PNames_Akt{j}, [PName, 'A']) % 'A': G1P1 vs G1P10
         if AdditionalInfo_Akt(j,1) == 0 % kein Rangverlust
           AnzahlErfolgAkt_i = AnzahlErfolgAkt_i + 1;
         else
@@ -168,7 +168,7 @@ for i = 1:length(PNames_Kin)
       % i-Kinematik passen.
       continue
     end
-    if strcmp( PNames_Kin{i}, PNames_Akt{j}(1:length(PNames_Kin{i})) )
+    if startsWith(PNames_Akt{j}, [PNames_Kin{i}, 'A']) % G1P1 vs G1P10
       % j-Aktuierung passt zu i-Kinematik
       if AdditionalInfo_Akt(j,1) == 0 % kein Rangverlust
         AnzahlErfolgAkt_i = AnzahlErfolgAkt_i + 1;

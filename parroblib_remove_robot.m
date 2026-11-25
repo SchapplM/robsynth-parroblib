@@ -131,14 +131,17 @@ if Name_Typ == 2 || Name_Typ == 1 && fid ~=  -1
     % Spaltenweise als Cell-Array
     csvline = strsplit(tline, ';', 'CollapseDelimiters', false);
     if Name_Typ == 2 && strcmp(csvline{1}, PName_Input) || ...
-        Name_Typ == 1 && contains(csvline{1}, PName_Input)
+        Name_Typ == 1 && startsWith(csvline{1}, [PName_Input, 'A'])
       % Zu löschenden Roboter gefunden. Diese Zeile nicht in Dateikopie schreiben
       found = true;
     else
       % Zeile in die Dateikopie schreiben
       fwrite(fidc, [tline, newline()]);
       lines_written = lines_written + 1;
-      if contains(csvline{1}, PName_Kin)
+      % The actuation index has to follow directly. Without the 'A' the
+      % rows of G1P10 count as actuations of G1P1, so the kinematics
+      % below is never removed although its own actuations are gone.
+      if startsWith(csvline{1}, [PName_Kin, 'A'])
         lines_written_kin = lines_written_kin + 1;
       end
     end
@@ -180,7 +183,7 @@ if Name_Typ == 1
   % Ordner mit Code und Parameter-Modellen löschen (auch alle Aktuierungen)
   % Aktuell muss noch manuell geprüft werden, ob dabei wichtige Daten verloren gehen
   robdirs = dir(fullfile( repopath, ['sym_', EEstr], PName_Legs, ...
-    sprintf('hd_G%dP%d*',Coupling(1),Coupling(2)) ));
+    sprintf('hd_G%dP%dA*',Coupling(1),Coupling(2)) ));
   for i = 1:length(robdirs)
     robdir = fullfile(robdirs(i).folder, robdirs(i).name);
     if nofiledelete
