@@ -58,7 +58,7 @@ for j = 1:size(EEFG_Ges,1)
   fprintf('Prüfe %d Aktuierungen\n', length(PNames_Act));
   for i = 1:length(PNames_Act)
     [~, ~, ~, ~, ~, ~, ~, PName_Kin_i] = parroblib_load_robot(PNames_Act{i}, 0);
-    if ~any(contains(PNames_Kin, PName_Kin_i))
+    if ~any(strcmp(PNames_Kin, PName_Kin_i))
       fprintf('Zu Aktuierung %d (%s) gibt es keine Kinematik. Lösche.\n', ...
         i, PNames_Act{i});
       if dryrun, continue; end
