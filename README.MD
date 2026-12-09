@@ -1,88 +1,89 @@
-# Bibliothek paralleler Roboter
+# Library of parallel robots
 
-Dieses Repo enthält eine Sammlung von Modellen paralleler Roboter. Die Modelle beinhalten die Beschreibung funktionierender Systeme und teilweise symbolisch generierte Kinematik und Dynamik der Roboter.
+This repository contains a collection of models of parallel robots. The models comprise the description of working systems and, in part, symbolically generated kinematics and dynamics of the robots.
 
 Moritz Schappler, moritz.schappler@imes.uni-hannover.de, 2018-12  
-(C) Institut für Mechatronische Systeme, Universität Hannover
+(C) Institute of Mechatronic Systems, University of Hannover
 
-## Benutzung
+## Usage
 
-Für die Benutzung des Repos muss mit dem Skript `parroblib_path_init.m` aus dem Hauptordner die Pfadinitialisierung durchgeführt werden.
+To use this repository, the path has to be initialized with the script `parroblib_path_init.m` from the root folder.
 
-### Abhängigkeiten
+### Dependencies
 
-Die Robotermodelle setzen folgende ebenfalls herunterzuladenden Toolboxen mit initialisiertem Pfad voraus:
-* imes-matlab: [GitHub](https://github.com/SchapplM/matlab_toolbox), [LUH-intern](https://gitlab.projekt.uni-hannover.de/imes-material/matlab-toolbox)
-* imes-matlab-robotics [GitHub](https://github.com/SchapplM/robotics-toolbox), [LUH-intern](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/matlab-robotik-toolbox)
-* serrob_mdlbib: [GitHub](https://github.com/SchapplM/robsynth-serroblib), [LUH-intern](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/serrob_mdlbib)
-* robot-dynamics-hybriddyn: [GitHub](https://github.com/SchapplM/robsynth-modelgen), [LUH-intern](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/hybriddyn)
-  * Die Umgebungsvariable `MAPLE_BIN` muss auf die aktuelle Maple-Installation verweisen (siehe README). Unter Windows muss dies über die Datei MAPLE_BIN.env umgesetzt werden (siehe README).
+The robot models require the following toolboxes, which also have to be downloaded and have their path initialized in Matlab (in this order):
+* matlab_toolbox: [GitHub](https://github.com/SchapplM/matlab_toolbox), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-material/matlab-toolbox)
+* robotics-dep-ext: [GitHub](https://github.com/SchapplM/robotics-dep-ext), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-material/matlab-ext)
+* robotics-toolbox: [GitHub](https://github.com/SchapplM/robotics-toolbox), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/matlab-robotik-toolbox)
+* robsynth-serroblib: [GitHub](https://github.com/SchapplM/robsynth-serroblib), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/serrob_mdlbib)
+* robsynth-modelgen: [GitHub](https://github.com/SchapplM/robsynth-modelgen), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/hybriddyn)
+  * The environment variable `MAPLE_BIN` has to point to the current Maple installation (see README). On Windows, this has to be done through the file MAPLE_BIN.env (see README).
 
-## Inhalt
+## Contents
 
-Die Robotermodelle sind nach der Anzahl der Beine Roboter aufgeteilt und in csv-Dateien tabellarisch aufgelistet.
-Zum Eintragen, Auslesen und Filtern von Robotermodellen existieren Funktionen.
+The robot models are sorted by the number of legs of the robots and listed in csv tables.
+There are functions for adding, reading and filtering robot models.
 
-Im Folgenden wird unterschieden zwischen
+The following terms are distinguished:
 
-* Grundstruktur-Name: Kennzeichnet die Anzahl und Art der Beinketten (nicht aber ihre Orientierung)
-* Kinematik-Name: Kennzeichnet die Anzahl und Art der Beinketten sowie die Art ihrer Befestigung an Gestell und Plattform.
-* Aktuierungs-Name: Kinematik-Name mit Zusatz "A" und laufender Nummer, mit der die Aktuierung in einer Tabelle gefunden werden kann.
+* Basic structure name: denotes the number and kind of the leg chains (but not their orientation)
+* Kinematics name: denotes the number and kind of the leg chains and how they are attached to base and platform.
+* Actuation name: kinematics name with the suffix "A" and a running number, by which the actuation can be found in a table.
 
-### Funktionen
+### Functions
 
-Die genauen Übergabeargumente und Funktionsweisen sind dem Quelltext der Funktionen und Beispielaufrufen zu entnehmen.
-Die Funktionen orientieren sich inhaltlich und von der Benennung an denen für die Datenbank serieller Roboter
+The exact arguments and the way the functions work can be taken from their source code and from example calls.
+The functions follow those of the database of serial robots in content and naming.
 
-Datenbank aufbauen (z.B. mit Struktursynthese-Ergebnissen):
-* `parroblib_add_robot`: Hinzufügen eines neuen Roboters zur Datenbank. Der Roboter wird durch die Anzahl und die Namen der Beinketten (aus der Datenbank serieller Roboter) und durch die Aktuierung gekennzeichnet
+Building the database (e.g. with results of the structural synthesis):
+* `parroblib_add_robot`: add a new robot to the database. The robot is characterized by the number and names of the leg chains (from the database of serial robots) and by the actuation
 
-Datenbank auslesen und benutzen:
-* `parroblib_filter_robots`: Liste von Robotern nach Filterkriterien (wie Anzahl und Art der FG) ausgeben
-* `parroblib_load_robot.m`: Eigenschaften eines Roboters ausgeben
-* `parroblib_create_robot_class`: Instanz einer Matlab-Klasse für einen Roboter erstellen. Damit sind dann weitere Berechnungen mit dem Modell des Roboters möglich
-* `parroblib_generate_mapleinput`: Eingabedaten zur Code-Generierung für diesen Roboter erstellen
-* `parroblib_generate_code`: Kinematik- und Dynamikfunktionen symbolisch mit der HybrDyn-Toolbox berechnen lassen.
-* `parroblib_addtopath`: Matlab-Funktionen dieses Roboters zum Matlab-Pfad hinzufügen, damit die Funktionsaufrufe funktionieren.
-* `parroblib_create_template_functions.m`: Matlab-Funktionen aus Vorlagen erzeugen. Die Funktionen sind kompilierbar und schneller als in der Matlab-Klasse implementierte Methoden
-* `parroblib_update_template_functions.m`: Aktualisiere die Vorlagen-Funktionen auf die neuste Version
+Reading and using the database:
+* `parroblib_filter_robots`: output a list of robots by filter criteria (such as number and kind of DoF)
+* `parroblib_load_robot.m`: output the properties of a robot
+* `parroblib_create_robot_class`: create an instance of a Matlab class for a robot, which then allows further computations with the robot model
+* `parroblib_generate_mapleinput`: create the input data for the code generation of this robot
+* `parroblib_generate_code`: compute kinematics and dynamics functions symbolically with the HybrDyn toolbox.
+* `parroblib_addtopath`: add the Matlab functions of this robot to the Matlab path so that the function calls work.
+* `parroblib_create_template_functions.m`: generate Matlab functions from templates. The functions are compilable and faster than the methods implemented in the Matlab class
+* `parroblib_update_template_functions.m`: update the template functions to the newest version
 
-Datenbank ordnen:
-* `parroblib_remove_robot`: Entfernen eines Roboters aus der Datenbank. Das ist nützlich, um im nachhinein unbrauchbare Roboter zu entfernen oder um Roboter zu Testzwecken temporär hinzuzufügen.
+Tidying up the database:
+* `parroblib_remove_robot`: remove a robot from the database. This is useful for removing robots that later turn out to be unusable, or for adding robots temporarily for testing.
 
-### Übersichtsdateien
+### Overview files
 
-Alle Informationen der Roboterbibliothek liegen in csv-Dateien (Trennzeichen: Semikolon) vor. Dadurch ist eine automatische Verarbeitung und eine Versionsverwaltung möglich.
+All information of the robot library is stored in csv files (separator: semicolon). This allows automatic processing and version control.
 
-#### Liste der Robotermodelle für eine Gelenkfolge
+#### List of robot models for one joint sequence
 
-Die Datei `sym_aTbR/sym_aTbR_list.csv` enthält eine Liste aller symmetrischer Robotermodelle mit a translatorischen und b rotatorischen Plattform-FG.
-Der Kinematik-Name des Roboters ergibt sich aus
+The file `sym_aTbR/sym_aTbR_list.csv` contains a list of all symmetric robot models with a translational and b rotational platform DoF.
+The kinematics name of the robot is composed of
 
-* P: Kennzeichnung für parallele Roboter,
-* x: Anzahl der Beine
-* R/P die Kennzeichnung für Dreh- oder Schubgelenk.
-* y: Für laufende Nummer der Kinematiken mit dieser Reihenfolge von Dreh- und Schubgelenken.
-* V: Kennung für Variante der Kinematik der Beinkette (optional, siehe SerRobLib)
-* zzz: laufende Nummer der Variante (optional)
-* G: Kennung für Gestell-Koppelgelenkorientierung
-* u: Nummer dazu
-* P: Kennung für Plattform-Koppelgelenkorientierung
-* v: Nummer dazu
+* P: denotes parallel robots,
+* x: number of legs
+* R/P: denotes a revolute or prismatic joint.
+* y: running number of the kinematics with this order of revolute and prismatic joints.
+* V: marks a variant of the leg-chain kinematics (optional, see SerRobLib)
+* zzz: running number of the variant (optional)
+* G: marks the orientation of the base coupling joints
+* u: its number
+* P: marks the orientation of the platform coupling joints
+* v: its number
 
-Der Teil RRPRRyyy(Vzzz) des Namens entspricht den Systemen aus der Bibliothek serieller Roboter.
+The part RRPRRyyy(Vzzz) of the name corresponds to the systems in the library of serial robots.
 
-#### Liste der möglichen Aktuierungen für ein Robotermodell
+#### List of possible actuations for one robot model
 
-Die Datei `sym_aTbR/PxRRRRRRyyyyy/actuation.csv` enthält mögliche Aktuierungen für die Gelenke der Grundstruktur des Robotermodells. Jede kinematische Struktur kann unterschiedliche Aktuierungen haben, die dann einen anderen Roboter ergibt.
-In der Tabelle sind die Namen der aktuierten Roboter abgelegt, die den Namen der Kinematik mit dem Zusatz A1, A2, ... tragen.
+The file `sym_aTbR/PxRRRRRRyyyyy/actuation.csv` contains possible actuations of the joints of the robot model's basic structure. Each kinematic structure can have different actuations, each of which results in a different robot.
+The table contains the names of the actuated robots, i.e. the name of the kinematics with the suffix A1, A2, ...
 
-#### Liste der Roboterparameter für ein Robotermodell (models.csv)
+#### List of robot parameters for one robot model (models.csv)
 
-Die Datei `sym_aTbR/PxRRRRRRyyyyy/models.csv` enthält mögliche Roboterparameter für ein parametriertes Robotermodell. 
-Die Spaltenüberschriften entsprechen den einzelnen Parametern aus der Struktur- und Maßsynthese.
+The file `sym_aTbR/PxRRRRRRyyyyy/models.csv` contains possible robot parameters for a parameterized robot model. 
+The column headings correspond to the individual parameters of the structural and dimensional synthesis.
 
-### Matlab-Code
+### Matlab code
 
-Matlab-Funktionen für jeden Roboter liegen im Ordner `sym_aTbR/PxRRRRRRyyyyy/hd_GuuPvvAzz`.
-Wobei die Dynamik-Funktionen auf die Plattform bezogen im Ordner A0 liegen, in dem die Aktuierung der Gelenk noch keine Rolle spielt. In den Ordnern mit Kennung der Aktuierung (A1, A2, ...) liegen Matlab-Funktionen, die sich auf diese eine mögliche Aktuierung beziehen.
+Matlab functions for each robot are in the folder `sym_aTbR/PxRRRRRRyyyyy/hd_GuuPvvAzz`.
+The dynamics functions with respect to the platform are in the folder A0, for which the actuation of the joints does not matter yet. The folders denoted by an actuation (A1, A2, ...) contain Matlab functions that refer to this one possible actuation.
